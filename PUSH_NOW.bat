@@ -22,7 +22,10 @@ if %errorlevel% equ 0 (
 echo.
 
 echo [3/4] 원격 저장소 URL 설정...
-git remote set-url origin https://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@github.com/Gwanghunkwon/sajoo.git
+echo ⚠️  Personal Access Token을 사용하려면:
+echo    git remote set-url origin https://YOUR_TOKEN@github.com/Gwanghunkwon/sajoo.git
+echo.
+git remote set-url origin https://github.com/Gwanghunkwon/sajoo.git
 echo ✅ 원격 저장소 URL 설정 완료
 echo.
 

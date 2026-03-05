@@ -26,7 +26,10 @@ echo.
 echo Personal Access Token을 사용하여 푸시합니다.
 echo.
 
-git remote set-url origin https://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@github.com/Gwanghunkwon/sajoo.git
+echo ⚠️  Personal Access Token을 사용하려면:
+echo    git remote set-url origin https://YOUR_TOKEN@github.com/Gwanghunkwon/sajoo.git
+echo.
+git remote set-url origin https://github.com/Gwanghunkwon/sajoo.git
 
 git push -u origin main 2>&1
 
