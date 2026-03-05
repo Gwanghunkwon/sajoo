@@ -51,10 +51,18 @@ npm install --production
 # .env 파일 생성
 echo "📝 환경 변수 설정..."
 cat > .env << 'EOF'
-OPENAI_API_KEY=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
+OPENAI_API_KEY=${OPENAI_API_KEY}
 PORT=3000
 NODE_ENV=production
 EOF
+
+# API 키를 환경 변수에서 읽어서 설정
+if [ -z "$OPENAI_API_KEY" ]; then
+    echo "⚠️  OPENAI_API_KEY 환경 변수가 설정되지 않았습니다."
+    echo "다음 명령어로 설정하세요:"
+    echo "export OPENAI_API_KEY='your-api-key-here'"
+    echo "또는 .env 파일을 직접 수정하세요."
+fi
 
 # PM2로 앱 시작
 echo "🚀 앱 시작..."

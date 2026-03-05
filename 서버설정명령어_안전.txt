@@ -1,0 +1,50 @@
+# 서버 설정 명령어 (SSH 접속 후 서버에서 실행)
+# API 키는 서버에서 직접 입력하세요!
+
+# ============================================
+# 1. 시스템 업데이트 및 Node.js 설치
+# ============================================
+sudo apt-get update -y
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt-get install -y nodejs git
+sudo npm install -g pm2
+
+# ============================================
+# 2. 프로젝트 클론
+# ============================================
+cd /home/ubuntu
+git clone https://github.com/Gwanghunkwon/sajoo.git
+cd sajoo/fate49-api
+
+# ============================================
+# 3. 의존성 설치
+# ============================================
+npm install --production
+
+# ============================================
+# 4. .env 파일 생성 (API 키 직접 입력)
+# ============================================
+cat > .env << 'EOF'
+OPENAI_API_KEY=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
+PORT=3000
+NODE_ENV=production
+EOF
+
+# ============================================
+# 5. 앱 시작
+# ============================================
+pm2 start src/app.js --name fate49-api
+pm2 save
+pm2 startup
+
+# ============================================
+# 6. 방화벽 설정
+# ============================================
+sudo ufw allow 22,80,443,3000/tcp
+sudo ufw --force enable
+
+# ============================================
+# 7. 헬스 체크
+# ============================================
+sleep 5
+curl http://localhost:3000/api/v1/health
