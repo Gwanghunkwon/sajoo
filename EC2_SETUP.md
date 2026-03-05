@@ -52,10 +52,12 @@ npm install --production
 
 # .env 파일 생성
 cat > .env << 'EOF'
-OPENAI_API_KEY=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
+OPENAI_API_KEY=YOUR_OPENAI_API_KEY_HERE
 PORT=3000
 NODE_ENV=production
 EOF
+
+echo "⚠️  중요: .env 파일의 OPENAI_API_KEY를 실제 API 키로 변경하세요!"
 
 # 앱 시작
 pm2 start src/app.js --name fate49-api
