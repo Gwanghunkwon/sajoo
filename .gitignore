@@ -1,0 +1,55 @@
+# 환경 변수
+.env
+.env.local
+.env.*.local
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Flutter
+fate49-app/.dart_tool/
+fate49-app/.flutter-plugins
+fate49-app/.flutter-plugins-dependencies
+fate49-app/.packages
+fate49-app/.pub-cache/
+fate49-app/.pub/
+fate49-app/build/
+fate49-app/.idea/
+fate49-app/*.iml
+fate49-app/.vscode/
+fate49-app/.settings/
+fate49-app/.metadata
+fate49-app/android/.gradle/
+fate49-app/android/.idea/
+fate49-app/android/local.properties
+fate49-app/android/.gradle/
+fate49-app/ios/Pods/
+fate49-app/ios/.symlinks/
+fate49-app/ios/Flutter/Flutter.framework
+fate49-app/ios/Flutter/Flutter.podspec
+fate49-app/ios/Flutter/Generated.xcconfig
+fate49-app/ios/Flutter/flutter_export_environment.sh
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 로그
+*.log
+
+# 임시 파일
+*.tmp
+*.temp
+
+# AWS
+.aws/
