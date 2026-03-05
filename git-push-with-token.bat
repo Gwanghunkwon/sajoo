@@ -27,12 +27,19 @@ if %errorlevel% equ 0 (
 )
 echo.
 
-echo [4/5] 원격 저장소 URL 업데이트...
-git remote set-url origin https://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@github.com/Gwanghunkwon/sajoo.git
-echo ✅ 원격 저장소 URL 업데이트 완료
+echo [4/5] 원격 저장소 확인...
+git remote -v
+echo.
+echo ⚠️  중요: GitHub 인증이 필요합니다.
+echo    방법 1: Personal Access Token 사용
+echo      git remote set-url origin https://YOUR_TOKEN@github.com/Gwanghunkwon/sajoo.git
+echo.
+echo    방법 2: GitHub Desktop 사용 (권장)
+echo      https://desktop.github.com/
 echo.
 
-echo [5/5] GitHub 푸시...
+echo [5/5] GitHub 푸시 시도...
+echo ⚠️  인증이 필요하면 Personal Access Token을 사용하세요.
 git push -u origin main
 echo.
 
